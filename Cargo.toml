@@ -1,0 +1,42 @@
+[package]
+name = "shield-rpc"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.94.1"
+description = "A JSON-RPC proxy that blocks Ethereum transactions to known scam addresses and address-poisoning lookalikes."
+readme = "README.md"
+repository = "https://github.com/hsouf/shield_rpc_rs"
+keywords = ["ethereum", "json-rpc", "proxy", "security", "address-poisoning"]
+categories = ["cryptography::cryptocurrencies", "network-programming"]
+
+[dependencies]
+alloy-consensus = { version = "2.6", default-features = false, features = ["std"] }
+alloy-eips = { version = "2.6", default-features = false, features = ["std"] }
+alloy-primitives = { version = "1.7", default-features = false, features = ["std", "serde"] }
+alloy-sol-types = { version = "1.7", default-features = false, features = ["std"] }
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "json"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+csv = "1.4"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread", "signal"] }
+tower-http = { version = "0.7", features = ["trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+
+[dev-dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
